@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Pengaturan dasar halaman, judul tab, dan tampilan di layar ponsel -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d0b">
+    <meta name="description" content="Kopi Elroy, tempat menikmati kopi dan suasana yang nyaman.">
+    <title>Kopi Elroy | Teman Cerita dan Kopi</title>
+
+    <!-- Mengambil font untuk judul dan teks dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Menghubungkan halaman ini ke file CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Bagian atas halaman berisi logo dan menu navigasi -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navigasi utama">
+            <a href="#home" class="navbar-logo" aria-label="Kopi Elroy, beranda">el<span>roy</span><small>COFFEE & STORIES</small></a>
+
+            <button class="menu-toggle" id="hamburger-menu" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navbar-nav">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="navbar-nav" id="navbar-nav">
+                <a href="#home">Beranda</a>
+                <a href="#about">Tentang</a>
+                <a href="#menu">Menu</a>
+                <a href="#contact">Kontak</a>
+            </div>
+
+            <a class="nav-cta" href="#menu">Lihat menu <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <!-- Konten utama halaman -->
+    <main>
+        <!-- Bagian pembuka dengan ajakan melihat menu -->
+        <section class="hero" id="home">
+            <div class="hero-shade"></div>
+            <div class="hero-content page-width">
+                <p class="eyebrow"><span></span> Ruang kecil untuk jeda yang berarti</p>
+                <h1>Secangkir kopi,<br><em>sehangat cerita.</em></h1>
+                <p class="hero-copy">Temukan kopi favoritmu dan nikmati waktu santai bersama orang-orang terdekat di Kopi Elroy.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="button button-primary">Jelajahi menu <span aria-hidden="true">↗</span></a>
+                    <a href="#about" class="text-link">Kenali Elroy <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+            <div class="hero-note">DIBUAT DENGAN SEPENUH HATI <span>Elroy</span></div>
+        </section>
+
+        <!-- Cerita singkat tentang kedai -->
+        <section class="about section page-width" id="about">
+            <div class="about-visual">
+                <img src="img/tentang kami2.jpg" alt="Secangkir kopi untuk menemani waktu santai" loading="lazy">
+                <div class="about-stamp"><span>ELROY</span><small>GOOD COFFEE<br>GOOD MOMENTS</small></div>
+            </div>
+            <div class="about-copy">
+                <p class="eyebrow"><span></span> Cerita kami</p>
+                <h2>Tempat singgah,<br><em>rasa yang tinggal.</em></h2>
+                <p>Kopi Elroy hadir untuk menemani jeda di tengah hari yang sibuk. Mulai dari tegukan pertama sampai obrolan terakhir, semoga selalu ada hal sederhana yang bikin harimu terasa lebih baik.</p>
+                <p>Pilih minuman kesukaanmu, duduk dengan nyaman, dan nikmati momenmu di sini.</p>
+                <a class="text-link purple-link" href="#contact">Temukan kami <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <!-- Daftar minuman. Tombol Pesan diteruskan ke WhatsApp oleh JavaScript -->
+        <section class="menu-section section" id="menu">
+            <div class="page-width">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow"><span></span> Racikan pilihan</p>
+                        <h2>Temukan <em>favoritmu.</em></h2>
+                    </div>
+                    <p class="section-intro">Dari kopi klasik sampai racikan yang lembut, selalu ada teman untuk setiap suasana.</p>
+                </div>
+
+                <div class="menu-grid">
+                    <article class="menu-card">
+                        <div class="menu-card-img"><img src="img/menu/1.jpg" alt="Kopi hitam" loading="lazy"><span class="menu-number">01</span></div>
+                        <div class="menu-card-details"><h3>Kopi Hitam</h3><p>Kopi klasik dengan rasa yang mantap.</p><div class="menu-card-bottom"><span>Rp10.000</span><button class="order-button" type="button" data-order="Kopi Hitam">Pesan <span aria-hidden="true">↗</span></button></div></div>
+                    </article>
+                    <article class="menu-card">
+                        <div class="menu-card-img"><img src="img/menu/2.jpg" alt="Kopi susu" loading="lazy"><span class="menu-number">02</span></div>
+                        <div class="menu-card-details"><h3>Kopi Susu</h3><p>Perpaduan kopi dan susu yang akrab.</p><div class="menu-card-bottom"><span>Rp12.000</span><button class="order-button" type="button" data-order="Kopi Susu">Pesan <span aria-hidden="true">↗</span></button></div></div>
+                    </article>
+                    <article class="menu-card">
+                        <div class="menu-card-img"><img src="img/menu/1.jpg" alt="Kopi cappuccino" loading="lazy"><span class="menu-number">03</span></div>
+                        <div class="menu-card-details"><h3>Cappuccino</h3><p>Kopi dan susu dengan tekstur lembut.</p><div class="menu-card-bottom"><span>Rp15.000</span><button class="order-button" type="button" data-order="Cappuccino">Pesan <span aria-hidden="true">↗</span></button></div></div>
+                    </article>
+                    <article class="menu-card">
+                        <div class="menu-card-img"><img src="img/menu/2.jpg" alt="Kopi latte" loading="lazy"><span class="menu-number">04</span></div>
+                        <div class="menu-card-details"><h3>Latte</h3><p>Rasa kopi lembut untuk waktu santai.</p><div class="menu-card-bottom"><span>Rp15.000</span><button class="order-button" type="button" data-order="Latte">Pesan <span aria-hidden="true">↗</span></button></div></div>
+                    </article>
+                    <article class="menu-card">
+                        <div class="menu-card-img"><img src="img/menu/1.jpg" alt="Kopi Americano" loading="lazy"><span class="menu-number">05</span></div>
+                        <div class="menu-card-details"><h3>Americano</h3><p>Karakter kopi yang ringan dan bersih.</p><div class="menu-card-bottom"><span>Rp15.000</span><button class="order-button" type="button" data-order="Americano">Pesan <span aria-hidden="true">↗</span></button></div></div>
+                    </article>
+                    <article class="menu-card">
+                        <div class="menu-card-img"><img src="img/menu/2.jpg" alt="Matcha" loading="lazy"><span class="menu-number">06</span></div>
+                        <div class="menu-card-details"><h3>Matcha</h3><p>Rasa khas yang lembut untuk menemani harimu.</p><div class="menu-card-bottom"><span>Rp15.000</span><button class="order-button" type="button" data-order="Matcha">Pesan <span aria-hidden="true">↗</span></button></div></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak kedai dan formulir untuk menyusun pesan WhatsApp -->
+        <section class="contact section page-width" id="contact">
+            <div class="contact-heading">
+                <p class="eyebrow"><span></span> Mari terhubung</p>
+                <h2>Ada yang ingin <em>ditanyakan?</em></h2>
+                <p>Kirim pesan, kami akan menyambutmu lewat WhatsApp.</p>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <span class="contact-icon" aria-hidden="true">contact</span>
+                    <h3>Ngopi bareng di Elroy.</h3>
+                    <p>Untuk pertanyaan, pesanan, atau sekadar menyapa, hubungi kami.</p>
+                    <div class="contact-detail"><span>WHATSAPP</span><a href="https://wa.me/6289519330398" target="_blank" rel="noopener">0895-1933-0398 ↗</a></div>
+                    <div class="contact-detail"><span>ALAMAT</span><p>Jl. Raya Bogor, No. 123, Jakarta</p></div>
+                    <div class="contact-detail"><span>JAM BUKA</span><p>Setiap hari, 09.00–22.00</p></div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <h3>Kirim pesan</h3>
+                    <label for="contactName">Nama kamu</label>
+                    <input id="contactName" name="name" type="text" placeholder="Contoh: Elroy" autocomplete="name" required>
+                    <label for="contactMessage">Pesan</label>
+                    <textarea id="contactMessage" name="message" rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
+                    <button class="button button-primary" type="submit">Lanjut ke WhatsApp <span aria-hidden="true">↗</span></button>
+                    <p class="form-note">Pesan akan dibuka di WhatsApp untuk kamu kirim.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bagian penutup halaman -->
+    <footer class="site-footer">
+        <div class="footer-inner page-width">
+            <a href="#home" class="navbar-logo">el<span>roy</span><small>COFFEE & STORIES</small></a>
+            <p>Teman cerita dan kopi.</p>
+            <span>© 2026 Royan</span>
+        </div>
+    </footer>
+
+    <!-- Menghubungkan halaman ke JavaScript untuk menu ponsel dan WhatsApp -->
+    <script src="js/script.js"></script>
+</body>
+</html>

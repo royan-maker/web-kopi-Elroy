@@ -1,0 +1,895 @@
+/* Warna dan jenis huruf utama. Nilainya dipakai ulang di banyak bagian */
+:root {
+    --ink: #100d0b;
+    --panel: #191512;
+    --paper: #f7f3ed;
+    --muted: #b9aea3;
+    --purple: #a657e8;
+    --purple-light: #c58af0;
+    --line: rgba(255, 255, 255, 0.12);
+    --serif: "DM Serif Display", Georgia, serif;
+    --sans: "Poppins", Arial, sans-serif;
+}
+
+/* Aturan dasar agar ukuran elemen lebih mudah diatur */
+* {
+    box-sizing: border-box;
+}
+
+/* Gulir halus saat tautan navigasi menuju bagian lain */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Tampilan dasar seluruh halaman */
+body {
+    margin: 0;
+    color: var(--paper);
+    background: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Mencegah halaman di belakang menu ponsel ikut bergulir */
+body.nav-open {
+    overflow: hidden;
+}
+
+/* Menghilangkan garis bawah bawaan pada tautan */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Menyamakan huruf pada tombol dan kolom formulir dengan teks halaman */
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Garis bantu saat elemen dipilih dengan keyboard */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 4px;
+}
+
+/* Membatasi lebar konten dan membuatnya berada di tengah */
+.page-width {
+    width: min(1160px, calc(100% - 64px));
+    margin-inline: auto;
+}
+
+/* Bilah navigasi tetap berada di atas saat halaman digulir */
+.site-header {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    background: rgba(16, 13, 11, 0.78);
+    backdrop-filter: blur(14px);
+}
+
+/* Menata logo, tautan menu, dan tombol navigasi dalam satu baris */
+.navbar {
+    width: min(1280px, calc(100% - 64px));
+    min-height: 88px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gaya logo Elroy */
+.navbar-logo {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    color: var(--paper);
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 0.9;
+    letter-spacing: -1.5px;
+}
+
+.navbar-logo span {
+    color: var(--purple-light);
+}
+
+.navbar-logo small {
+    margin-top: 7px;
+    color: #d0c5b9;
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+/* Menyusun tautan navigasi mendatar */
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.navbar-nav a {
+    color: #e5ddd5;
+    font-size: 13px;
+    transition: color 180ms ease;
+}
+
+.navbar-nav a:hover,
+.navbar-nav a:focus-visible {
+    color: var(--purple-light);
+}
+
+/* Tombol pintas menuju daftar menu */
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nav-cta span,
+.text-link span {
+    color: var(--purple-light);
+    font-size: 18px;
+}
+
+/* Tombol menu ponsel disembunyikan pada layar lebar */
+.menu-toggle {
+    display: none;
+}
+
+/* Bagian pembuka memakai foto latar */
+.hero {
+    position: relative;
+    min-height: min(780px, 100svh);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #241c16 url("../img/header-bg.jpg") center 56% / cover no-repeat;
+}
+
+/* Lapisan gelap agar tulisan di atas foto mudah dibaca */
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(16, 13, 11, 0.91) 0%, rgba(16, 13, 11, 0.71) 43%, rgba(16, 13, 11, 0.06) 100%), linear-gradient(0deg, rgba(16, 13, 11, 0.52), transparent 45%);
+}
+
+/* Menempatkan teks pembuka di atas lapisan foto */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 72px;
+}
+
+/* Teks kecil sebagai penanda judul tiap bagian */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: #d4c7bb;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.eyebrow > span {
+    width: 24px;
+    height: 1px;
+    background: var(--purple-light);
+}
+
+/* Gaya judul utama di halaman */
+.hero h1,
+.about-copy h2,
+.section-heading h2,
+.contact-heading h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(48px, 7vw, 82px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+}
+
+/* Warna ungu pada kata yang ditekankan dalam judul */
+.hero h1 em,
+.about-copy h2 em,
+.section-heading h2 em,
+.contact-heading h2 em {
+    color: var(--purple-light);
+    font-weight: 400;
+}
+
+/* Kalimat ringkas di bawah judul utama */
+.hero-copy {
+    max-width: 455px;
+    margin: 24px 0 0;
+    color: #e3d9cf;
+    font-size: 14px;
+}
+
+/* Menata tombol ajakan pada bagian pembuka */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 32px;
+}
+
+/* Bentuk dan ukuran dasar tombol */
+.button {
+    min-height: 48px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border: 0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* Warna tombol utama */
+.button-primary {
+    color: #fff;
+    background: var(--purple);
+}
+
+.button-primary:hover {
+    background: #8e3bd0;
+}
+
+.button span {
+    font-size: 17px;
+}
+
+/* Tautan teks dengan ikon panah */
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Catatan dekoratif di sudut bawah bagian pembuka */
+.hero-note {
+    position: absolute;
+    right: 32px;
+    bottom: 30px;
+    color: #e0d4c7;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.hero-note span {
+    padding-left: 8px;
+    color: var(--purple-light);
+    font-size: 15px;
+}
+
+/* Jarak atas dan bawah untuk bagian-bagian utama */
+.section {
+    padding-block: 112px;
+}
+
+/* Menyusun gambar dan cerita kedai berdampingan */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    align-items: center;
+    gap: clamp(48px, 9vw, 120px);
+}
+
+/* Kotak pembungkus foto cerita kedai */
+.about-visual {
+    position: relative;
+    min-height: 470px;
+}
+
+.about-visual::before {
+    position: absolute;
+    z-index: -1;
+    inset: 20px -20px -20px 20px;
+    border: 1px solid rgba(197, 138, 240, 0.35);
+    content: "";
+}
+
+.about-visual > img {
+    width: 100%;
+    height: 470px;
+    display: block;
+    object-fit: cover;
+}
+
+/* Lingkaran dekoratif di atas foto */
+.about-stamp {
+    position: absolute;
+    right: -22px;
+    bottom: 28px;
+    width: 132px;
+    height: 132px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: var(--purple);
+    text-align: center;
+    transform: rotate(8deg);
+}
+
+.about-stamp span {
+    font-family: var(--serif);
+    font-size: 24px;
+}
+
+.about-stamp small {
+    font-size: 7px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+/* Ukuran judul untuk bagian tentang, menu, dan kontak */
+.about-copy h2,
+.section-heading h2,
+.contact-heading h2 {
+    font-size: clamp(38px, 5vw, 56px);
+}
+
+.about-copy > p:not(.eyebrow) {
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.about-copy .text-link {
+    margin-top: 28px;
+}
+
+/* Latar berbeda agar bagian menu mudah dibedakan */
+.menu-section {
+    background: #171310;
+}
+
+/* Judul menu dan penjelasannya dibuat sejajar */
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 42px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 13px;
+}
+
+.section-intro {
+    max-width: 310px;
+    margin: 0 0 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Menampilkan kartu menu dalam tiga kolom */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Tampilan tiap kartu minuman */
+.menu-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #201b17;
+    transition: transform 220ms ease, border-color 220ms ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(197, 138, 240, 0.5);
+}
+
+/* Menjaga area foto menu tetap seragam */
+.menu-card-img {
+    position: relative;
+    aspect-ratio: 1.45 / 1;
+    overflow: hidden;
+    background: #30271f;
+}
+
+.menu-card-img img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+.menu-card:hover .menu-card-img img {
+    transform: scale(1.04);
+}
+
+.menu-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 9px;
+    color: #fff;
+    background: rgba(16, 13, 11, 0.72);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* Ruang untuk nama minuman, penjelasan, harga, dan tombol */
+.menu-card-details {
+    padding: 18px 18px 17px;
+}
+
+.menu-card-details h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.menu-card-details > p {
+    min-height: 42px;
+    margin: 5px 0 16px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Menempatkan harga dan tombol pesan pada satu baris */
+.menu-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+}
+
+.menu-card-bottom > span {
+    color: var(--purple-light);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Tombol pesan di tiap kartu menu */
+.order-button {
+    padding: 4px 0 4px 8px;
+    color: #eee5dc;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.order-button span {
+    padding-left: 5px;
+    color: var(--purple-light);
+}
+
+/* Judul dan pengantar bagian kontak */
+.contact-heading {
+    max-width: 620px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.contact-heading .eyebrow {
+    justify-content: center;
+}
+
+.contact-heading > p:last-child {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Menempatkan info kedai dan formulir dalam dua kolom */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 24px;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* Kotak informasi dan formulir kontak */
+.contact-info,
+.contact-form {
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.contact-info {
+    background: linear-gradient(145deg, #2b1a37, #1a141b 70%);
+}
+
+.contact-icon {
+    color: var(--purple-light);
+    font-size: 24px;
+}
+
+.contact-info h3,
+.contact-form h3 {
+    margin: 10px 0 6px;
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.contact-info > p {
+    margin: 0 0 24px;
+    color: #c9bdb2;
+    font-size: 12px;
+}
+
+/* Tiap baris informasi WhatsApp, alamat, dan jam buka */
+.contact-detail {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+}
+
+.contact-detail > span {
+    display: block;
+    margin-bottom: 4px;
+    color: #c6a1dc;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.contact-detail a,
+.contact-detail p {
+    margin: 0;
+    color: #f7f3ed;
+    font-size: 12px;
+}
+
+.contact-form h3 {
+    margin: 0 0 16px;
+}
+
+/* Nama kolom formulir */
+.contact-form label {
+    display: block;
+    margin: 13px 0 6px;
+    color: #e8ded4;
+    font-size: 11px;
+}
+
+/* Gaya kotak teks formulir */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 13px;
+    color: var(--paper);
+    border: 1px solid #413832;
+    border-radius: 0;
+    background: #100d0b;
+    font-size: 12px;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #81766d;
+}
+
+.contact-form textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.contact-form .button {
+    width: 100%;
+    margin-top: 17px;
+}
+
+/* Catatan kecil tentang cara kerja formulir */
+.form-note {
+    margin: 9px 0 0;
+    color: #92877e;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Area penutup dengan logo dan hak cipta */
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: #0b0908;
+}
+
+.footer-inner {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-inner .navbar-logo {
+    font-size: 25px;
+}
+
+.footer-inner > p,
+.footer-inner > span {
+    color: #a99c91;
+    font-size: 10px;
+}
+
+/* Penyesuaian tata letak untuk tablet */
+@media (max-width: 900px) {
+    .navbar-nav {
+        gap: 22px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about {
+        gap: 55px;
+    }
+}
+
+/* Penyesuaian untuk ponsel, termasuk navigasi lipat */
+@media (max-width: 680px) {
+    html {
+        scroll-padding-top: 70px;
+    }
+
+    .page-width,
+    .navbar {
+        width: calc(100% - 40px);
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .navbar-logo {
+        font-size: 26px;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .menu-toggle {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(16, 13, 11, 0.5);
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        width: 18px;
+        height: 1px;
+        background: #fff;
+        transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:first-child {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:last-child {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .navbar-nav {
+        position: absolute;
+        top: 72px;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 20px 18px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(16, 13, 11, 0.98);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .navbar-nav.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar-nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero {
+        min-height: 690px;
+        min-height: 92svh;
+        background-position: 61% center;
+    }
+
+    .hero-shade {
+        background: linear-gradient(90deg, rgba(16, 13, 11, 0.88), rgba(16, 13, 11, 0.45)), linear-gradient(0deg, rgba(16, 13, 11, 0.5), transparent 55%);
+    }
+
+    .hero-content {
+        padding-top: 60px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 12vw, 65px);
+    }
+
+    .hero-copy {
+        max-width: 390px;
+        font-size: 13px;
+    }
+
+    .hero-note {
+        right: 20px;
+        bottom: 20px;
+        font-size: 8px;
+    }
+
+    .section {
+        padding-block: 76px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 46px;
+    }
+
+    .about-visual {
+        min-height: 0;
+        margin-right: 12px;
+    }
+
+    .about-visual > img {
+        height: min(370px, 86vw);
+    }
+
+    .about-visual::before {
+        inset: 12px -12px -12px 12px;
+    }
+
+    .about-stamp {
+        right: -12px;
+        width: 105px;
+        height: 105px;
+    }
+
+    .about-stamp span {
+        font-size: 20px;
+    }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 28px;
+    }
+
+    .section-intro {
+        margin-top: 13px;
+    }
+
+    .menu-grid {
+        gap: 14px;
+    }
+
+    .menu-card-details {
+        padding: 13px 12px;
+    }
+
+    .menu-card-details h3 {
+        font-size: 19px;
+    }
+
+    .menu-card-details > p {
+        min-height: 52px;
+        font-size: 10px;
+    }
+
+    .menu-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-heading {
+        margin-bottom: 28px;
+    }
+
+    .footer-inner {
+        min-height: 130px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-block: 22px;
+    }
+
+    .footer-inner > p {
+        order: 1;
+        width: 100%;
+        margin: -10px 0 0;
+    }
+}
+
+/* Penyesuaian ekstra untuk layar ponsel yang sangat kecil */
+@media (max-width: 390px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card-details > p {
+        min-height: 0;
+    }
+
+    .menu-card-bottom {
+        align-items: center;
+        flex-direction: row;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+    }
+}
+
+/* Mengurangi animasi bagi pengunjung yang memilih gerakan minimal */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
